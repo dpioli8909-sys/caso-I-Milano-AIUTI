@@ -1,0 +1,300 @@
+
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luogo 2 · Aiuti&amp;Soluzioni</title>
+<style>
+:root{
+  --bg:#0b0d10;
+  --ink:#e9edf2;
+  --muted:#b5bcc7;
+  --paper:#121720;
+  --paper2:#0f141c;
+  --edge:#2c3442;
+  --accent:#d7b46a; /* warm "evidence label" */
+  --danger:#ff6b6b;
+  --ok:#7aa2ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(215,180,106,0.10), transparent 60%),
+    radial-gradient(1000px 700px at 80% 20%, rgba(122,162,255,0.10), transparent 60%),
+    linear-gradient(180deg, #090b0e 0%, #0b0d10 100%);
+}
+.container{max-width:980px;margin:0 auto;padding:28px}
+.header{
+  border:1px solid var(--edge);
+  border-radius:18px;
+  padding:18px 18px 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 6px);
+}
+.kicker{
+  font-family:var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-size:12px;
+  margin:0 0 6px;
+}
+.h1{
+  margin:0;
+  font-size:28px;
+  letter-spacing:.02em;
+}
+.sub{
+  margin:8px 0 0;
+  color:var(--muted);
+  max-width:80ch;
+  line-height:1.45;
+}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:12px
+}
+.pill{
+  font-family:var(--mono);
+  font-size:12px;
+  padding:7px 10px;
+  border:1px solid var(--edge);
+  border-radius:999px;
+  background:rgba(0,0,0,0.25);
+  color:var(--muted);
+}
+.pill strong{color:var(--ink);font-weight:600}
+.grid{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+}
+.card{
+  border:1px solid var(--edge);
+  border-radius:16px;
+  padding:14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+    radial-gradient(700px 200px at 50% 0%, rgba(215,180,106,0.10), transparent 60%);
+  position:relative;
+  overflow:hidden;
+}
+.card:before{
+  content:"";
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 10px);
+  opacity:.35;
+  pointer-events:none;
+}
+.card a{position:relative; display:block; color:var(--ink); text-decoration:none}
+.card a:hover{filter:brightness(1.06)}
+.card h2{
+  margin:0 0 8px;
+  font-size:18px;
+  font-family:var(--mono);
+}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.tag{
+  font-family:var(--mono);
+  font-size:11px;
+  padding:5px 8px;
+  border:1px dashed rgba(215,180,106,0.45);
+  border-radius:999px;
+  color:rgba(215,180,106,0.95);
+  background:rgba(215,180,106,0.08);
+}
+.pagehead{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 14px;
+}
+.pagehead h2{
+  margin:0;
+  font-family:var(--mono);
+  font-size:22px;
+  letter-spacing:.04em;
+}
+.back a{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--ok);
+  text-decoration:none;
+}
+.back a:hover{text-decoration:underline}
+.section{
+  border:1px solid var(--edge);
+  border-radius:18px;
+  padding:14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  margin:14px 0;
+}
+.section h3{
+  margin:0 0 10px;
+  font-size:14px;
+  font-family:var(--mono);
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+details{
+  border:1px solid rgba(44,52,66,0.9);
+  border-radius:14px;
+  padding:10px 12px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.20), rgba(255,255,255,0.02));
+  margin:10px 0;
+}
+details[open]{border-color:rgba(215,180,106,0.55)}
+summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-family:var(--mono);
+  font-size:13px;
+}
+summary::-webkit-details-marker{display:none}
+.chev{color:var(--muted)}
+.content{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed rgba(44,52,66,0.9);
+  white-space:pre-wrap;
+  color:var(--ink);
+  line-height:1.5;
+}
+.sol{
+  border-color:rgba(255,107,107,0.55)!important;
+}
+.sol summary{color:rgba(255,107,107,0.95)}
+.footer{
+  margin-top:22px;
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:12px;
+  opacity:.9;
+}
+
+/* --- Mobile-first tweaks --- */
+@media (max-width: 640px){
+  .container{padding:18px}
+  .header{padding:16px;border-radius:16px}
+  .h1{font-size:24px; line-height:1.15}
+  .sub{font-size:14px}
+  .toolbar{gap:8px}
+  .pill{padding:8px 10px; font-size:11px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:14px}
+  .card h2{font-size:17px}
+  .pagehead{flex-direction:column; align-items:flex-start; gap:6px}
+  .pagehead h2{font-size:20px}
+  details{padding:12px 12px}
+  summary{font-size:14px}
+  .content{font-size:15px}
+  /* make the entire summary easier to tap */
+  summary{padding:4px 0}
+}
+/* iOS safe area */
+@supports (padding: max(0px)){
+  body{padding-bottom: max(0px, env(safe-area-inset-bottom));}
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <p class="kicker">CASO I — MILANO</p>
+  <h1 class="h1">Aiuti &amp; Soluzioni</h1>
+  <p class="sub">Apri un solo pannello alla volta. Se necessario, vai in fondo alla sezione per la soluzione.</p>
+  <div class="toolbar">
+    <span class="pill">Sezione: <strong>LUOGO 2</strong></span>
+    <span class="pill">Contenuti: <strong>Luogo · Password · Tesi</strong></span>
+  </div>
+</div>
+
+<div class="pagehead">
+  <h2>LUOGO 2</h2>
+  <div class="back"><a href="index.html">← Indice</a></div>
+</div>
+
+<div class="section">
+  <h3>Luogo</h3>
+  <details class="">
+  <summary><span>Aiuto 1</span><span class="chev">▼</span></summary>
+  <div class="content">Leggi con attenzione il documento antico.<br><br>Chi è la persona citata come promotore della raccolta di libri e manoscritti?</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 2</span><span class="chev">▼</span></summary>
+  <div class="content">Nel documento si parla di libri, codici e manoscritti raccolti in un unico luogo.<br><br>Quale istituzione milanese nasce proprio con questo scopo?</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 3</span><span class="chev">▼</span></summary>
+  <div class="content">Controlla anche l’articolo di giornale.<br><br>Qual è uno dei più importanti luoghi di studio e ricerca storica di Milano?</div>
+</details>
+<details class="sol">
+  <summary><span>Soluzione</span><span class="chev">▼</span></summary>
+  <div class="content">Biblioteca Ambrosiana</div>
+</details>
+</div>
+<div class="section">
+  <h3>Password</h3>
+  <details class="">
+  <summary><span>Aiuto 1</span><span class="chev">▼</span></summary>
+  <div class="content">Guarda bene tutti gli indizi di questo luogo.<br><br>Noti qualcosa che si ripete?</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 2</span><span class="chev">▼</span></summary>
+  <div class="content">Controlla attentamente numeri o date presenti negli indizi.<br><br>C’è un numero che compare più di una volta.</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 3</span><span class="chev">▼</span></summary>
+  <div class="content">Quel numero è legato alla fondazione dell’istituzione.</div>
+</details>
+<details class="sol">
+  <summary><span>Soluzione</span><span class="chev">▼</span></summary>
+  <div class="content">1609</div>
+</details>
+</div>
+<div class="section">
+  <h3>Tesi</h3>
+  <details class="">
+  <summary><span>Aiuto 1</span><span class="chev">▼</span></summary>
+  <div class="content">Rileggi il documento antico.<br><br>Cosa dice esattamente riguardo ai libri e ai manoscritti?</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 2</span><span class="chev">▼</span></summary>
+  <div class="content">Ora guarda anche l’articolo di giornale.<br><br>Che tipo di luogo viene descritto?<br>È semplicemente un archivio o qualcosa di diverso?</div>
+</details>
+<details class="">
+  <summary><span>Aiuto 3</span><span class="chev">▼</span></summary>
+  <div class="content">Metti insieme queste due cose:<br><br>• libri e manoscritti raccolti in un unico luogo<br>• studiosi che possono consultarli<br><br>Secondo te cosa cambia rispetto a quando i libri restavano nei monasteri o nelle collezioni private?</div>
+</details>
+<details class="sol">
+  <summary><span>Soluzione</span><span class="chev">▼</span></summary>
+  <div class="content">Con la fondazione della Biblioteca Ambrosiana il sapere viene raccolto, organizzato e reso accessibile.<br>La conoscenza diventa istituzione pubblica della città.</div>
+</details>
+</div>
+
+<div class="footer">© Caso I — Milano · Pagina Aiuti & Soluzioni</div>
+</div>
+<script>
+// Rotate chevrons on toggle (small polish)
+document.querySelectorAll('details').forEach(d => {
+  const s = d.querySelector('summary .chev');
+  const sync = () => { if(s) s.textContent = d.open ? '▲' : '▼'; };
+  sync();
+  d.addEventListener('toggle', sync);
+});
+</script>
+</body>
+</html>
